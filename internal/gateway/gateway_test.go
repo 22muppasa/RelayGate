@@ -193,3 +193,77 @@ func TestStreamingBoundary(t *testing.T) {
 		}
 	}
 }
+
+func TestOriginStorageRestrictions(t *testing.T) {
+	for _, directive := range []string{"no-store", "NO-CACHE", "private", "max-age=0", "s-maxage=1", "cookie", "empty"} {
+		t.Run(directive, func(t *testing.T) {
+			g := setup(t, func(w http.ResponseWriter, r *http.Request) {
+				w.Header().Add("Cache-Control", "public")
+				switch directive {
+				case "cookie":
+					w.Header().Set("Set-Cookie", "example=1")
+				case "empty":
+					io.WriteString(w, strings.Replace(answer, "FIFO", "", 1))
+					return
+				default:
+					w.Header().Add("Cache-Control", directive)
+				}
+				respond(w, r)
+			})
+			for range 2 {
+				if call(g, "A", sample).Code != 200 {
+					t.Fatal("unexpected status")
+				}
+			}
+			if s := g.snapshot(); s.Hits != 0 || s.Cached != 0 {
+				t.Fatal(s)
+			}
+		})
+	}
+}
+
+func TestRedirectsAreNeverFollowed(t *testing.T) {
+	var calls atomic.Int32
+	other := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { calls.Add(1) }))
+	defer other.Close()
+	g := setup(t, func(w http.ResponseWriter, r *http.Request) { http.Redirect(w, r, other.URL, 307) })
+	if call(g, "A", sample).Code != 502 || calls.Load() != 0 {
+		t.Fatal("redirect followed")
+	}
+}
+
+func TestDeadlineReleasesCapacity(t *testing.T) {
+	g := setup(t, func(w http.ResponseWriter, r *http.Request) {
+		io.Copy(io.Discard, r.Body)
+		select {
+		case <-r.Context().Done():
+		case <-time.After(2 * time.Second):
+		}
+	})
+	ctx, cancel := context.WithTimeout(t.Context(), 50*time.Millisecond)
+	defer cancel()
+	w := send(ctx, g, "A", sample, "bypass")
+	if w.Code != 504 || g.snapshot().Backends[0].Busy != 0 {
+		t.Fatal(w.Code, g.snapshot())
+	}
+}
+
+func TestFastRejectionAndHealth(t *testing.T) {
+	g := setup(t, respond)
+	for _, tc := range []struct {
+		method, route, media string
+		status               int
+	}{
+		{"GET", "/healthz", "", 200}, {"GET", path, "", 405}, {"POST", path, "text/plain", 415},
+		{"POST", path + "?secret=unused", "application/json", 404},
+	} {
+		w := httptest.NewRecorder()
+		req := httptest.NewRequest(tc.method, tc.route, nil)
+		req.Header.Set("Authorization", "Bearer "+secret("A"))
+		req.Header.Set("Content-Type", tc.media)
+		g.ServeHTTP(w, req)
+		if w.Code != tc.status {
+			t.Fatalf("%s got %d", tc.route, w.Code)
+		}
+	}
+}

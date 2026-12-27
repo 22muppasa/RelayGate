@@ -111,7 +111,19 @@ func (g *Gateway) attempt(ctx context.Context, w http.ResponseWriter, url string
 	if c.Message.Role != "assistant" || c.Message.Content == nil || len(c.Message.Tools) > 0 {
 		return problem(502, "invalid_reply"), failure
 	}
-	cacheable := c.Finish == "stop" && len(raw) <= 64<<10 && !strings.Contains(strings.ToLower(res.Header.Get("Cache-Control")), "no-store")
+	// A successful HTTP status alone is insufficient for storage. Honor even
+	// repeated cache directives, cookie-bearing replies and empty completions.
+	cacheable := c.Finish == "stop" && strings.TrimSpace(*c.Message.Content) != "" &&
+		len(raw) <= 64<<10 && res.Header.Get("Set-Cookie") == ""
+	for _, value := range res.Header.Values("Cache-Control") {
+		for _, directive := range strings.Split(strings.ToLower(value), ",") {
+			name, _, _ := strings.Cut(strings.TrimSpace(directive), "=")
+			switch strings.TrimSpace(name) {
+			case "no-store", "no-cache", "private", "max-age", "s-maxage":
+				cacheable = false
+			}
+		}
+	}
 	return response{code: 200, body: raw, cacheable: cacheable}, success
 }
 func transportError(ctx context.Context) (response, outcome) {
