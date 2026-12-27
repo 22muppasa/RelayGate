@@ -1,0 +1,10 @@
+{
+  "model": "qwen2.5-coder:14b",
+  "revision": "9ec8897f747e",
+  "first": "miss",
+  "repeat": "hit",
+  "stream": "bypass",
+  "content_chunks": 2,
+  "done": true,
+  "upstream_calls": 2
+}
