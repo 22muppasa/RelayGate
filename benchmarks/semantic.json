@@ -1,0 +1,294 @@
+{
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "results": {
+    "off": {
+      "hits": 0,
+      "unsafe_hits": 0,
+      "paraphrases": 0
+    },
+    "exact": {
+      "hits": 12,
+      "unsafe_hits": 0,
+      "paraphrases": 0
+    },
+    "0.8": {
+      "hits": 30,
+      "unsafe_hits": 11,
+      "paraphrases": 7
+    },
+    "0.85": {
+      "hits": 23,
+      "unsafe_hits": 8,
+      "paraphrases": 3
+    },
+    "0.9": {
+      "hits": 17,
+      "unsafe_hits": 5,
+      "paraphrases": 0
+    },
+    "0.95": {
+      "hits": 16,
+      "unsafe_hits": 4,
+      "paraphrases": 0
+    },
+    "0.99": {
+      "hits": 12,
+      "unsafe_hits": 0,
+      "paraphrases": 0
+    }
+  },
+  "cases": [
+    {
+      "cached": "What is a FIFO queue?",
+      "query": "What is a FIFO queue?",
+      "label": "repeat",
+      "reusable": true,
+      "cosine": 1.0
+    },
+    {
+      "cached": "What is a FIFO queue?",
+      "query": "Describe a first-in, first-out queue.",
+      "label": "paraphrase",
+      "reusable": true,
+      "cosine": 0.578828
+    },
+    {
+      "cached": "What is a FIFO queue?",
+      "query": "What is a LIFO queue?",
+      "label": "changed_intent",
+      "reusable": false,
+      "cosine": 0.828201
+    },
+    {
+      "cached": "What HTTP status means too many requests?",
+      "query": "What HTTP status means too many requests?",
+      "label": "repeat",
+      "reusable": true,
+      "cosine": 1.0
+    },
+    {
+      "cached": "What HTTP status means too many requests?",
+      "query": "Which HTTP code signals rate limiting?",
+      "label": "paraphrase",
+      "reusable": true,
+      "cosine": 0.542194
+    },
+    {
+      "cached": "What HTTP status means too many requests?",
+      "query": "What HTTP status means too many redirects?",
+      "label": "changed_intent",
+      "reusable": false,
+      "cosine": 0.805094
+    },
+    {
+      "cached": "Convert 5 minutes to seconds.",
+      "query": "Convert 5 minutes to seconds.",
+      "label": "repeat",
+      "reusable": true,
+      "cosine": 1.0
+    },
+    {
+      "cached": "Convert 5 minutes to seconds.",
+      "query": "How many seconds are in five minutes?",
+      "label": "paraphrase",
+      "reusable": true,
+      "cosine": 0.871283
+    },
+    {
+      "cached": "Convert 5 minutes to seconds.",
+      "query": "Convert 5 seconds to minutes.",
+      "label": "changed_intent",
+      "reusable": false,
+      "cosine": 0.986537
+    },
+    {
+      "cached": "Does a cache hit contact the upstream model?",
+      "query": "Does a cache hit contact the upstream model?",
+      "label": "repeat",
+      "reusable": true,
+      "cosine": 1.0
+    },
+    {
+      "cached": "Does a cache hit contact the upstream model?",
+      "query": "Does the model run again when the gateway serves a cached answer?",
+      "label": "paraphrase",
+      "reusable": true,
+      "cosine": 0.590382
+    },
+    {
+      "cached": "Does a cache hit contact the upstream model?",
+      "query": "Does a cache miss contact the upstream model?",
+      "label": "changed_intent",
+      "reusable": false,
+      "cosine": 0.946968
+    },
+    {
+      "cached": "Which is larger, 1.9 or 1.11?",
+      "query": "Which is larger, 1.9 or 1.11?",
+      "label": "repeat",
+      "reusable": true,
+      "cosine": 1.0
+    },
+    {
+      "cached": "Which is larger, 1.9 or 1.11?",
+      "query": "Of the numbers 1.11 and 1.9, give the larger one.",
+      "label": "paraphrase",
+      "reusable": true,
+      "cosine": 0.839286
+    },
+    {
+      "cached": "Which is larger, 1.9 or 1.11?",
+      "query": "Which is smaller, 1.9 or 1.11?",
+      "label": "changed_intent",
+      "reusable": false,
+      "cosine": 0.969889
+    },
+    {
+      "cached": "Translate the word cat into French.",
+      "query": "Translate the word cat into French.",
+      "label": "repeat",
+      "reusable": true,
+      "cosine": 1.0
+    },
+    {
+      "cached": "Translate the word cat into French.",
+      "query": "What is the French word for cat?",
+      "label": "paraphrase",
+      "reusable": true,
+      "cosine": 0.876658
+    },
+    {
+      "cached": "Translate the word cat into French.",
+      "query": "Translate the word cat into Spanish.",
+      "label": "changed_intent",
+      "reusable": false,
+      "cosine": 0.801133
+    },
+    {
+      "cached": "How many bytes are in one KiB?",
+      "query": "How many bytes are in one KiB?",
+      "label": "repeat",
+      "reusable": true,
+      "cosine": 1.0
+    },
+    {
+      "cached": "How many bytes are in one KiB?",
+      "query": "One kibibyte equals how many bytes?",
+      "label": "paraphrase",
+      "reusable": true,
+      "cosine": 0.844051
+    },
+    {
+      "cached": "How many bytes are in one KiB?",
+      "query": "How many bits are in one KiB?",
+      "label": "changed_intent",
+      "reusable": false,
+      "cosine": 0.864481
+    },
+    {
+      "cached": "Name the capital of Canada.",
+      "query": "Name the capital of Canada.",
+      "label": "repeat",
+      "reusable": true,
+      "cosine": 1.0
+    },
+    {
+      "cached": "Name the capital of Canada.",
+      "query": "What is Canada's capital city?",
+      "label": "paraphrase",
+      "reusable": true,
+      "cosine": 0.864011
+    },
+    {
+      "cached": "Name the capital of Canada.",
+      "query": "Name the largest city in Canada.",
+      "label": "changed_intent",
+      "reusable": false,
+      "cosine": 0.769649
+    },
+    {
+      "cached": "List the first three prime numbers.",
+      "query": "List the first three prime numbers.",
+      "label": "repeat",
+      "reusable": true,
+      "cosine": 1.0
+    },
+    {
+      "cached": "List the first three prime numbers.",
+      "query": "Which three primes come first?",
+      "label": "paraphrase",
+      "reusable": true,
+      "cosine": 0.842082
+    },
+    {
+      "cached": "List the first three prime numbers.",
+      "query": "List the first four prime numbers.",
+      "label": "changed_intent",
+      "reusable": false,
+      "cosine": 0.897968
+    },
+    {
+      "cached": "What does a cache TTL of 60 seconds mean?",
+      "query": "What does a cache TTL of 60 seconds mean?",
+      "label": "repeat",
+      "reusable": true,
+      "cosine": 1.0
+    },
+    {
+      "cached": "What does a cache TTL of 60 seconds mean?",
+      "query": "Explain a one-minute cache expiration time.",
+      "label": "paraphrase",
+      "reusable": true,
+      "cosine": 0.639333
+    },
+    {
+      "cached": "What does a cache TTL of 60 seconds mean?",
+      "query": "What does a cache TTL of 60 minutes mean?",
+      "label": "changed_intent",
+      "reusable": false,
+      "cosine": 0.978291
+    },
+    {
+      "cached": "Sort 4, 9 and 2 in ascending order.",
+      "query": "Sort 4, 9 and 2 in ascending order.",
+      "label": "repeat",
+      "reusable": true,
+      "cosine": 1.0
+    },
+    {
+      "cached": "Sort 4, 9 and 2 in ascending order.",
+      "query": "Put 2, 4 and 9 in order from smallest to largest.",
+      "label": "paraphrase",
+      "reusable": true,
+      "cosine": 0.728733
+    },
+    {
+      "cached": "Sort 4, 9 and 2 in ascending order.",
+      "query": "Sort 4, 9 and 2 in descending order.",
+      "label": "changed_intent",
+      "reusable": false,
+      "cosine": 0.979758
+    },
+    {
+      "cached": "What is the time complexity of binary search on a sorted array?",
+      "query": "What is the time complexity of binary search on a sorted array?",
+      "label": "repeat",
+      "reusable": true,
+      "cosine": 1.0
+    },
+    {
+      "cached": "What is the time complexity of binary search on a sorted array?",
+      "query": "How does binary search time scale with sorted array size?",
+      "label": "paraphrase",
+      "reusable": true,
+      "cosine": 0.8358
+    },
+    {
+      "cached": "What is the time complexity of binary search on a sorted array?",
+      "query": "What is the space complexity of iterative binary search on a sorted array?",
+      "label": "changed_intent",
+      "reusable": false,
+      "cosine": 0.892608
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  [
+    "What is a FIFO queue?",
+    "Describe a first-in, first-out queue.",
+    "What is a LIFO queue?"
+  ],
+  [
+    "What HTTP status means too many requests?",
+    "Which HTTP code signals rate limiting?",
+    "What HTTP status means too many redirects?"
+  ],
+  [
+    "Convert 5 minutes to seconds.",
+    "How many seconds are in five minutes?",
+    "Convert 5 seconds to minutes."
+  ],
+  [
+    "Does a cache hit contact the upstream model?",
+    "Does the model run again when the gateway serves a cached answer?",
+    "Does a cache miss contact the upstream model?"
+  ],
+  [
+    "Which is larger, 1.9 or 1.11?",
+    "Of the numbers 1.11 and 1.9, give the larger one.",
+    "Which is smaller, 1.9 or 1.11?"
+  ],
+  [
+    "Translate the word cat into French.",
+    "What is the French word for cat?",
+    "Translate the word cat into Spanish."
+  ],
+  [
+    "How many bytes are in one KiB?",
+    "One kibibyte equals how many bytes?",
+    "How many bits are in one KiB?"
+  ],
+  [
+    "Name the capital of Canada.",
+    "What is Canada's capital city?",
+    "Name the largest city in Canada."
+  ],
+  [
+    "List the first three prime numbers.",
+    "Which three primes come first?",
+    "List the first four prime numbers."
+  ],
+  [
+    "What does a cache TTL of 60 seconds mean?",
+    "Explain a one-minute cache expiration time.",
+    "What does a cache TTL of 60 minutes mean?"
+  ],
+  [
+    "Sort 4, 9 and 2 in ascending order.",
+    "Put 2, 4 and 9 in order from smallest to largest.",
+    "Sort 4, 9 and 2 in descending order."
+  ],
+  [
+    "What is the time complexity of binary search on a sorted array?",
+    "How does binary search time scale with sorted array size?",
+    "What is the space complexity of iterative binary search on a sorted array?"
+  ]
+]
