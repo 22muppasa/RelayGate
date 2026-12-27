@@ -1,0 +1,10 @@
+/bin/
+/.run/
+*.exe
+*.out
+*.log
+*.test
+.env*
+config.local.json
+*.prof
+.DS_Store

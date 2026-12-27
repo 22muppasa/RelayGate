@@ -1,0 +1,34 @@
+{
+  "listen": "127.0.0.1:8090",
+  "model": "demo",
+  "revision": "fixture-v1",
+  "deadline_seconds": 15,
+  "failure_limit": 3,
+  "cooldown_seconds": 5,
+  "cache_entries": 128,
+  "ttl_seconds": 60,
+  "public_prompts": [
+    "What is a queue?"
+  ],
+  "backends": [
+    {
+      "name": "east",
+      "url": "http://127.0.0.1:8091/v1/chat/completions",
+      "slots": 4
+    },
+    {
+      "name": "west",
+      "url": "http://127.0.0.1:8092/v1/chat/completions",
+      "slots": 4
+    }
+  ],
+  "tenants": [
+    {
+      "name": "demo",
+      "key_env": "RELAY_API_KEY",
+      "requests_per_minute": 120,
+      "units_per_minute": 64000,
+      "concurrent": 16
+    }
+  ]
+}
